@@ -1,0 +1,8 @@
+{
+  "name": "CloudCampus",
+  "description": "Cloud-Based Smart Student Academic Result Management and Analytics System",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

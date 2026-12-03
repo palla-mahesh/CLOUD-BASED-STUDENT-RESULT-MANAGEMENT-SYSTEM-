@@ -1,0 +1,20 @@
+groups:
+  - name: cloudcampus-alerts
+    rules:
+      - alert: HighErrorRate
+        expr: rate(cloudcampus_http_requests_total{status="500"}[5m]) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High HTTP 500 Error Rate detected on CloudCampus backend"
+          description: "Over 5% of requests are failing with 500 Internal Server Error."
+
+      - alert: DatabasePoolSaturation
+        expr: cloudcampus_db_pool_usage > 18
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Database Connection Pool nearing max capacity (> 90%)"
+          description: "Database connection pool usage has exceeded 18 active connections."

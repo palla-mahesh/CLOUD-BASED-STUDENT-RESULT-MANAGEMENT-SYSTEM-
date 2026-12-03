@@ -1,0 +1,44 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 1,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "title": "Total HTTP Requests",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "sum(cloudcampus_http_requests_total)", "refId": "A" }]
+    },
+    {
+      "title": "Active Database Connections in Pool",
+      "type": "gauge",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "cloudcampus_db_pool_usage", "refId": "A" }]
+    },
+    {
+      "title": "Active Student Accounts",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "cloudcampus_active_students", "refId": "A" }]
+    },
+    {
+      "title": "HTTP Request Latency (Seconds)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 18, "x": 0, "y": 4 },
+      "targets": [{ "expr": "rate(cloudcampus_http_request_duration_seconds_sum[1m]) / rate(cloudcampus_http_request_duration_seconds_count[1m])", "refId": "A" }]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": ["cloudcampus", "academic", "production"],
+  "time": { "from": "now-6h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "CloudCampus — Institutional Telemetry",
+  "version": 1
+}
